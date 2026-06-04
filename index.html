@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Precios de Alimentos | Canasta Familiar</title>
+    <link rel="stylesheet" href="CSS\style.css">
+</head>
+<body>
+    <header id="inicio">
+        <div class="container header-flex">
+            <div class="header-text">
+                <h1>Simulador de Precios de Alimentos</h1>
+                <p class="subtitle">Monitoreo interactivo del impacto inflacionario en la canasta básica familiar boliviana.</p>
+                <p><strong>Objetivo:</strong> Evaluar y visibilizar de forma matemática el impacto del alza de precios en el presupuesto del hogar para optimizar la toma de decisiones financieras.</p>
+            </div>
+            <div class="header-img-container">
+                <img src="IMG\canasta familiar.jpg" alt="Canasta de alimentos frescos" class="img-responsive">
+            </div>
+        </div>
+    </header>
+    <main class="container main-grid">
+        <section id="contexto" class="block-card full-width">
+            <h2>Contexto de la Situación Actual</h2>
+            <div class="contexto-flex">
+                <div class="contexto-texto">
+                    <p>En los últimos meses, los productos de la canasta familiar han experimentado variaciones constantes en sus precios debido a factores logísticos, climáticos y de mercado. Este fenómeno reduce de forma directa la capacidad adquisitiva de las familias, obligándolas a reestructurar sus presupuestos mensuales. Conocer con precisión el porcentaje de incremento nos ayuda a identificar qué productos están afectando más nuestra economía y a tomar medidas oportunas.</p>
+                </div>
+                <div class="contexto-img">
+                    <img src="IMG\mercado de alimentos.jpg" alt="Mercado de alimentos" class="img-responsive">
+                </div>
+            </div>
+        </section>
+        <section id="simulador" class="block-card">
+            <h2>Simulador - Ingreso de Datos</h2>
+            <form id="formulario-precios">
+                <div class="form-group">
+                    <label>Producto Alimenticio:</label>
+                    <input type="text" id="producto" placeholder="Ej. Leche, Arroz, Carne" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio Anterior (Bs.):</label>
+                        <input type="number" id="precio-inicial" step="0.01" min="0.01" placeholder="Antes" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Actual (Bs.):</label>
+                        <input type="number" id="precio-actual" step="0.01" min="0.01" placeholder="Ahora" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cantidad por Semana:</label>
+                        <input type="number" id="cantidad" min="1" placeholder="Ej. 4" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Semanas (Mes):</label>
+                        <input type="number" id="semanas" min="1" value="4" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Calcular Impacto</button>
+            </form>
+            <div id="alert-message" class="alert-hidden"></div>
+        </section>
+        <section id="resultados" class="block-card">
+            <h2>Resultados Generados</h2>
+            <div class="results-grid">
+                <div class="card card-blue">
+                    <h3>Gasto Anterior</h3>
+                    <p id="total-antes" class="metric-val">Bs. 0.00</p>
+                </div>
+                <div class="card card-dark">
+                    <h3>Gasto Actual</h3>
+                    <p id="total-ahora" class="metric-val">Bs. 0.00</p>
+                </div>
+                <div class="card card-danger">
+                    <h3>Sobrecosto Extra</h3>
+                    <p id="total-diferencia" class="metric-val">Bs. 0.00</p>
+                    <span id="porcentaje-global">Porcentaje de aumento total: 0%</span>
+                </div>
+            </div>
+
+            <h3>Desglose por Alimento</h3>
+            <div class="table-container">
+                <table id="tabla-resultados">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Incremento</th>
+                            <th>% Alza</th>
+                            <th>Gasto Semanal</th>
+                            <th>Gasto Total</th>
+                            <th>Diferencia</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-cuerpo">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="casos-estudio" class="block-card full-width">
+            <h2>Casos de Estudio para Pruebas</h2>
+            <p>Utiliza estos datos preestablecidos en el formulario para validar que las fórmulas y cálculos operen de forma correcta:</p>
+            <div class="casos-flex">
+                <div class="caso-item">
+                    <h4>Caso 1: Alza Crítica (Huevos)</h4>
+                    <p>Precio Anterior: <strong>Bs. 3.00</strong> | Precio Actual: <strong>Bs. 4.50</strong></p>
+                    <p>Cantidad: <strong>2 por semana</strong> | Semanas: <strong>4</strong></p>
+                    <p class="resultado-esperado">Resultado esperado: 50.0% de aumento, Gasto extra de Bs. 12.00</p>
+                </div>
+                <div class="caso-item">
+                    <h4>Caso 2: Alza Moderada (Arroz)</h4>
+                    <p>Precio Anterior: <strong>Bs. 1.50</strong> | Precio Actual: <strong>Bs. 1.80</strong></p>
+                    <p>Cantidad: <strong>5 por semana</strong> | Semanas: <strong>4</strong></p>
+                    <p class="resultado-esperado">Resultado esperado: 20.0% de aumento, Gasto extra de Bs. 6.00</p>
+                </div>
+            </div>
+        </section>
+        <section id="conclusiones" class="block-card full-width">
+            <h2>Conclusiones y Utilidad del Modelo</h2>
+            <p>La simulación matemática demuestra que incrementos aparentemente pequeños en términos unitarios generan un impacto masivo y acumulativo en el presupuesto mensual del hogar cuando se multiplica por el consumo de varias semanas. Este modelo es una herramienta fundamental de educación financiera que permite a los consumidores planificar sustitutos alimenticios o ajustar prioridades antes de caer en un desbalance financiero familiar imprevisto.</p>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p><strong>recuerda siempre que todo puede ir mejor</strong></p>
+        </div>
+    </footer>
+    <script src="java script\java.js"></script>
+
+</body>
+</html>
